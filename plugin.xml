@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-restrict-navigation"
-        version="1.2.1">
+        version="1.3.0">
 
   <name>Restrict Navigation</name>
   <description>Removes wildcard allow-navigation entries from the iOS config.xml, allows only the app host, disables ATS arbitrary loads, and removes unused Android permissions.</description>
@@ -22,6 +22,9 @@
     <!-- Sets NSAllowsArbitraryLoads (and web content / media variants) to false in Info.plist -->
     <hook type="after_prepare" src="hooks/fix-ats.js" />
     <hook type="before_compile" src="hooks/fix-ats.js" />
+
+    <!-- Adds an Xcode build step that sets the same flags in the FINAL built Info.plist, before signing -->
+    <hook type="after_prepare" src="hooks/add-ats-build-phase.js" />
   </platform>
 
   <platform name="android">
