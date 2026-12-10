@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-restrict-navigation"
-        version="1.3.0">
+        version="1.5.0">
 
   <name>Restrict Navigation</name>
   <description>Removes wildcard allow-navigation entries from the iOS config.xml, allows only the app host, disables ATS arbitrary loads, and removes unused Android permissions.</description>
@@ -16,6 +16,10 @@
       <allow-navigation href="https://$ALLOWED_HOST/*" />
     </config-file>
 
+    <!-- Removes wildcard access/allow-navigation from the ROOT config.xml before prepare,
+         so cordova-ios never generates NSAllowsArbitraryLoads = true -->
+    <hook type="before_prepare" src="hooks/fix-root-config.js" />
+
     <!-- Removes *, http:*, https:*, http://*/*, https://*/* ... after prepare -->
     <hook type="after_prepare" src="hooks/fix-allow-navigation.js" />
 
@@ -25,6 +29,9 @@
 
     <!-- Adds an Xcode build step that sets the same flags in the FINAL built Info.plist, before signing -->
     <hook type="after_prepare" src="hooks/add-ats-build-phase.js" />
+
+    <!-- READ-ONLY: logs the ATS value in the built archive and IPA, before any MABS post-processing -->
+    <hook type="after_compile" src="hooks/check-ats-after-build.js" />
   </platform>
 
   <platform name="android">
