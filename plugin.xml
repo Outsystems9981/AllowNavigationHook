@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-restrict-navigation"
-        version="1.0.0">
+        version="1.1.0">
 
   <name>Restrict Navigation</name>
-  <description>Removes wildcard allow-navigation entries from the iOS config.xml and allows only the app host.</description>
+  <description>Removes wildcard allow-navigation entries from the iOS config.xml, allows only the app host, and disables ATS arbitrary loads.</description>
   <license>MIT</license>
 
   <!-- Set from OutSystems Extensibility Configurations, e.g. yourapp.yourdomain.sa -->
@@ -18,5 +18,8 @@
 
     <!-- Removes *, http:*, https:*, http://*/*, https://*/* ... after prepare -->
     <hook type="after_prepare" src="hooks/fix-allow-navigation.js" />
+
+    <!-- Sets NSAllowsArbitraryLoads (and web content / media variants) to false in Info.plist -->
+    <hook type="after_prepare" src="hooks/fix-ats.js" />
   </platform>
 </plugin>
