@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-restrict-navigation"
-        version="1.1.0">
+        version="1.2.1">
 
   <name>Restrict Navigation</name>
-  <description>Removes wildcard allow-navigation entries from the iOS config.xml, allows only the app host, and disables ATS arbitrary loads.</description>
+  <description>Removes wildcard allow-navigation entries from the iOS config.xml, allows only the app host, disables ATS arbitrary loads, and removes unused Android permissions.</description>
   <license>MIT</license>
 
   <!-- Set from OutSystems Extensibility Configurations, e.g. yourapp.yourdomain.sa -->
@@ -21,5 +21,11 @@
 
     <!-- Sets NSAllowsArbitraryLoads (and web content / media variants) to false in Info.plist -->
     <hook type="after_prepare" src="hooks/fix-ats.js" />
+    <hook type="before_compile" src="hooks/fix-ats.js" />
+  </platform>
+
+  <platform name="android">
+    <!-- Removes RECORD_AUDIO and location permissions from AndroidManifest.xml -->
+    <hook type="after_prepare" src="hooks/fix-android-permissions.js" />
   </platform>
 </plugin>
