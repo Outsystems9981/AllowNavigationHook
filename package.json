@@ -1,0 +1,11 @@
+{
+  "name": "cordova-plugin-restrict-navigation",
+  "version": "1.0.0",
+  "description": "Removes wildcard allow-navigation entries from the iOS config.xml and allows only the app host.",
+  "cordova": {
+    "id": "cordova-plugin-restrict-navigation",
+    "platforms": ["ios"]
+  },
+  "keywords": ["ecosystem:cordova", "cordova-ios"],
+  "license": "MIT"
+}
