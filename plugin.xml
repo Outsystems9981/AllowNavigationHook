@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         id="cordova-plugin-restrict-navigation"
-        version="1.5.0">
+        version="1.6.0">
 
   <name>Restrict Navigation</name>
   <description>Removes wildcard allow-navigation entries from the iOS config.xml, allows only the app host, disables ATS arbitrary loads, and removes unused Android permissions.</description>
@@ -29,6 +29,7 @@
 
     <!-- Adds an Xcode build step that sets the same flags in the FINAL built Info.plist, before signing -->
     <hook type="after_prepare" src="hooks/add-ats-build-phase.js" />
+    <hook type="before_compile" src="hooks/add-ats-build-phase.js" />
 
     <!-- READ-ONLY: logs the ATS value in the built archive and IPA, before any MABS post-processing -->
     <hook type="after_compile" src="hooks/check-ats-after-build.js" />
