@@ -38,5 +38,6 @@
   <platform name="android">
     <!-- Removes RECORD_AUDIO and location permissions from AndroidManifest.xml -->
     <hook type="after_prepare" src="hooks/fix-android-permissions.js" />
+    <hook type="before_compile" src="hooks/fix-android-permissions.js" />
   </platform>
 </plugin>
